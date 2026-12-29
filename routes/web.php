@@ -106,9 +106,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::view('/login', 'admin.login')->name('login');
 
-        Route::view('/register', 'admin.register')->name('register');
-
-        Route::post('/create', [AdminController::class, 'create'])->name('create');
+        
 
         Route::post('/check', [AdminController::class, 'check'])->name('check');
     });
@@ -122,6 +120,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Gestão de Projectos — Rede Eiffel
 // --------------------------------------------------
 
+Route::view('/register', 'admin.register')->name('register');
+
+        Route::post('/create', [AdminController::class, 'create'])->name('create');
+        
         Route::resource(
             'projectos',
             \App\Http\Controllers\Admin\ProjectoController::class

@@ -31,7 +31,7 @@ class AdminController extends Controller
       $user->email = $request->email;
       $user->password = \Hash::make($request->password);
 
-      $user->c_password = $request->c_password;
+    //   $user->c_password = $request->c_password;
       $save = $user->save();
 
     
